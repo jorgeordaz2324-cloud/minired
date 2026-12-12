@@ -17,7 +17,7 @@ class SpaController extends Controller
             'id' => $u->id,
             'name' => $u->name,
             'bio' => $u->bio,
-            'avatar' => $u->avatar ? asset('storage/'.$u->avatar) : null,
+            'avatar_url' => $u->avatar ? asset('storage/'.$u->avatar) : null,
         ];
     }
 

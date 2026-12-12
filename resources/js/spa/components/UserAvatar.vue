@@ -1,8 +1,14 @@
 <script setup>
-defineProps({ user: { type: Object, required: true } });
+defineProps({
+  name: { type: String, default: '?' },
+  src: { type: String, default: null },
+  size: { type: Number, default: 40 },
+});
 </script>
 
 <template>
-  <img v-if="user.avatar" :src="user.avatar" :alt="user.name" class="h-10 w-10 rounded-full object-cover">
-  <span v-else class="grid h-10 w-10 place-items-center rounded-full bg-gray-300 font-bold uppercase">{{ user.name[0] }}</span>
+  <img v-if="src" :src="src" :alt="name" class="rounded-full object-cover"
+    :style="{ width: size + 'px', height: size + 'px' }">
+  <span v-else class="grid place-items-center rounded-full bg-gray-300 font-bold uppercase"
+    :style="{ width: size + 'px', height: size + 'px' }">{{ name[0] }}</span>
 </template>

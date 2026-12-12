@@ -97,7 +97,7 @@ Route::middleware('auth')->group(function () {
         return view('spa', ['user' => ['data' => [
             'id' => $u->id,
             'name' => $u->name,
-            'avatar' => $u->avatar ? asset('storage/'.$u->avatar) : null,
+            'avatar_url' => $u->avatar ? asset('storage/'.$u->avatar) : null,
         ]]]);
     })->where('any', '.*');
 

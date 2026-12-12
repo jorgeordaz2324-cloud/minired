@@ -1,12 +1,15 @@
 <script setup>
-defineProps({ liked: Boolean, count: Number });
-defineEmits(['toggle']);
+defineProps({
+  liked: { type: Boolean, default: false },
+  count: { type: Number, default: 0 },
+});
+const emit = defineEmits(['toggle']);
 </script>
 
 <template>
-  <button class="rounded border px-3 py-1 text-sm"
+  <button type="button" class="rounded border px-3 py-1 text-sm"
     :class="liked ? 'border-rose-500 bg-rose-500 text-white' : 'border-gray-300 bg-white'"
-    @click="$emit('toggle')">
+    @click="emit('toggle')">
     <span>{{ liked ? '♥' : '♡' }}</span> <span>{{ count }}</span>
   </button>
 </template>

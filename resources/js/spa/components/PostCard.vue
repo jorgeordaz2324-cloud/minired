@@ -11,7 +11,7 @@ const props = defineProps({
     post: { type: Object, required: true }
 });
 
-const emit = defineEmits(['deleted']);
+const emit = defineEmits(['like', 'deleted']);
 const auth = useAuthStore();
 
 const open = ref(false);
@@ -29,6 +29,11 @@ async function send(method, path, data, done) {
     } catch (e) {
         error.value = errorDe(e);
     }
+}
+
+async function alternarLike() {
+  await send(props.post.liked_by_me ? 'delete' : 'post', `${url}/like`);
+  emit('like', props.post);
 }
 
 async function borrar() {
@@ -61,7 +66,7 @@ onUnmounted(() => echo?.leave(canal));
 <template>
     <article class="mb-4 rounded-lg border border-gray-200 bg-white p-4">
         <header class="flex items-center gap-3">
-            <UserAvatar :user="post.author" />
+            <UserAvatar :name="post.author.name" :src="post.author.avatar_url" :size="42" />
 
             <RouterLink :to="`/users/${post.author.id}`"
                 class="font-semibold">
@@ -84,7 +89,7 @@ onUnmounted(() => echo?.leave(canal));
         <footer class="mt-3 flex items-center gap-2">
             <LikeButton :liked="post.liked_by_me"
                 :count="post.likes_count"
-                @toggle="send(post.liked_by_me ? 'delete' : 'post', `${url}/like`)" />
+                @toggle="alternarLike" />
 
             <button class="rounded border border-gray-300 px-3 py-1 text-sm"
                 @click="open = !open">

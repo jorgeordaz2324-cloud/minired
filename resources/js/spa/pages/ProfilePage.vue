@@ -34,7 +34,7 @@ watch(() => route.params.id, () => cargar(), { immediate: true });
   <template v-if="data">
     <section class="mb-4 rounded-lg border border-gray-200 bg-white p-4">
       <div class="flex items-center gap-3">
-        <UserAvatar :user="data.user" />
+        <UserAvatar :name="data.user.name" :src="data.user.avatar_url" :size="56" />
         <h2 class="text-xl font-bold">{{ data.user.name }}</h2>
       </div>
       <p class="my-2">{{ data.user.bio }}</p>
