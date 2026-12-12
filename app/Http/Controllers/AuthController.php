@@ -42,7 +42,7 @@ class AuthController extends Controller
         // Checklist de la Guía 05: regenerar la sesión tras registrar.
         $request->session()->regenerate();
 
-        return redirect()->route('posts.index')
+        return redirect('/app')
                          ->with('status', '¡Bienvenido a MiniRed, ' . $user->name . '!');
     }
 
@@ -80,7 +80,7 @@ class AuthController extends Controller
 
             // 5) Redirigir a donde el usuario quería ir, o al inicio.
             //    intended() recuerda la URL protegida que intentó visitar.
-            return redirect()->intended(route('inicio'));
+            return redirect()->intended('/app');
         }
 
         // 6) Credenciales inválidas: volver atrás con un error.

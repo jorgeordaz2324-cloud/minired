@@ -1,5 +1,5 @@
 <?php
-
+use App\Http\Controllers\Api\SpaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\CommentController;
@@ -16,7 +16,9 @@ use App\Http\Controllers\ProfileController;
 
 // --- Página de inicio -------------------------------------------------
 // El muro (lista de posts) es la portada de la app.
-Route::get('/', [PostController::class, 'index'])->name('home');
+Route::get('/', function () {
+    return view('welcome');
+})->name('home');
 
 // --- Autenticación ----------------------------------------------------
 // En un proyecto real estas rutas las aporta un starter kit (Breeze/Jetstream).
@@ -87,4 +89,29 @@ Route::middleware('auth')->group(function () {
     Route::put('/perfil/avatar', [ProfileController::class, 'updateAvatar'])
          ->name('profile.avatar');
 
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/app/{any?}', function () {
+        $u = auth()->user();
+        return view('spa', ['user' => ['data' => [
+            'id' => $u->id,
+            'name' => $u->name,
+            'avatar' => $u->avatar ? asset('storage/'.$u->avatar) : null,
+        ]]]);
+    })->where('any', '.*');
+
+    Route::prefix('api')->controller(SpaController::class)->group(function () {
+        Route::get('/feed', 'feed');
+        Route::get('/posts/{post}', 'show');
+        Route::post('/posts', 'store');
+        Route::delete('/posts/{post}', 'destroy')->middleware('owner');
+        Route::post('/posts/{post}/like', 'like');
+        Route::delete('/posts/{post}/like', 'unlike');
+        Route::post('/posts/{post}/comments', 'comment');
+        Route::delete('/comments/{comment}', 'uncomment');
+        Route::get('/users/{user}', 'profile');
+        Route::post('/users/{user}/follow', 'follow');
+        Route::delete('/users/{user}/follow', 'unfollow');
+    });
 });

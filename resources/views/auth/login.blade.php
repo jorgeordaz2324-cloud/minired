@@ -4,35 +4,35 @@
 @section('titulo', 'Iniciar sesión')
 
 @section('contenido')
-    <h2>Iniciar sesión en MiniRed</h2>
+    <div class="mx-auto mt-10 max-w-sm rounded-lg border border-gray-200 bg-white p-6">
+        <h2 class="mb-4 text-xl font-bold">Iniciar sesión en MiniRed</h2>
 
-    {{-- Mostrar el error de "credenciales inválidas" (lo mandamos con withErrors) --}}
-    @error('email')
-        <p style="color:red">{{ $message }}</p>
-    @enderror
+        @error('email')
+            <p class="mb-3 text-sm text-red-600">{{ $message }}</p>
+        @enderror
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+        <form method="POST" action="{{ route('login') }}" class="space-y-4">
+            @csrf
 
-        <p>
-            <label for="email">Correo electrónico</label><br>
-            <input type="email" id="email" name="email" value="{{ old('email') }}" required>
-        </p>
+            <div>
+                <label for="email" class="block text-sm font-medium">Correo electrónico</label>
+                <input type="email" id="email" name="email" value="{{ old('email') }}" required
+                    class="mt-1 w-full rounded border border-gray-300 px-3 py-2">
+            </div>
 
-        <p>
-            <label for="password">Contraseña</label><br>
-            <input type="password" id="password" name="password" required>
-        </p>
+            <div>
+                <label for="password" class="block text-sm font-medium">Contraseña</label>
+                <input type="password" id="password" name="password" required
+                    class="mt-1 w-full rounded border border-gray-300 px-3 py-2">
+            </div>
 
-        <p>
-            <label>
-                {{-- checkbox "recordarme": mantiene la sesión más tiempo --}}
+            <label class="flex items-center gap-2 text-sm">
                 <input type="checkbox" name="remember"> Recordarme
             </label>
-        </p>
 
-        <button type="submit">Entrar</button>
-    </form>
+            <button type="submit" class="w-full rounded bg-blue-600 py-2 text-white">Entrar</button>
+        </form>
 
-    <p>¿No tienes cuenta? <a href="{{ route('register') }}">Regístrate</a></p>
+        <p class="mt-4 text-sm">¿No tienes cuenta? <a href="{{ route('register') }}" class="text-blue-600">Regístrate</a></p>
+    </div>
 @endsection

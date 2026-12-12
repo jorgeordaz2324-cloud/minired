@@ -7,8 +7,9 @@
     {{-- Importante para peticiones AJAX: expone el token CSRF --}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>MiniRed — @yield('titulo', 'Red social')</title>
+    @vite('resources/css/app.css')
 </head>
-<body>
+<body class="bg-gray-100 text-gray-900">
     <header>
         <h1><a href="{{ url('/') }}">MiniRed</a></h1>
 
